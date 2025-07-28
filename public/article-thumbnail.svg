@@ -1,0 +1,51 @@
+<svg width="400" height="200" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- グラデーション背景 -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1DA1F2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0084C7;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="overlayGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.1" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0" />
+    </linearGradient>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="400" height="200" fill="url(#bgGradient)"/>
+  
+  <!-- 装飾的な幾何学模様 -->
+  <g opacity="0.2">
+    <circle cx="50" cy="50" r="30" fill="white"/>
+    <circle cx="350" cy="150" r="40" fill="white"/>
+    <rect x="300" y="20" width="20" height="20" fill="white" transform="rotate(45 310 30)"/>
+    <rect x="80" y="120" width="15" height="15" fill="white" transform="rotate(45 87.5 127.5)"/>
+  </g>
+  
+  <!-- メインアイコン（新聞） -->
+  <g transform="translate(150, 60)">
+    <rect x="0" y="0" width="100" height="80" fill="white" rx="4" opacity="0.9"/>
+    
+    <!-- ヘッドライン -->
+    <rect x="10" y="10" width="80" height="8" fill="#1DA1F2" rx="2"/>
+    
+    <!-- 記事の線 -->
+    <rect x="10" y="25" width="35" height="3" fill="#666" rx="1" opacity="0.7"/>
+    <rect x="10" y="32" width="45" height="3" fill="#666" rx="1" opacity="0.7"/>
+    <rect x="10" y="39" width="40" height="3" fill="#666" rx="1" opacity="0.7"/>
+    <rect x="10" y="46" width="50" height="3" fill="#666" rx="1" opacity="0.7"/>
+    <rect x="10" y="53" width="42" height="3" fill="#666" rx="1" opacity="0.7"/>
+    <rect x="10" y="60" width="38" height="3" fill="#666" rx="1" opacity="0.7"/>
+    
+    <!-- 画像エリア -->
+    <rect x="55" y="25" width="30" height="20" fill="#E1E8ED" rx="2"/>
+    <circle cx="62" cy="32" r="3" fill="#1DA1F2" opacity="0.5"/>
+    <polygon points="60,38 65,33 70,38 75,35 80,40 55,40" fill="#1DA1F2" opacity="0.3"/>
+  </g>
+  
+  <!-- オーバーレイ -->
+  <rect width="400" height="200" fill="url(#overlayGradient)"/>
+  
+  <!-- ヒカマー新聞ロゴ（小） -->
+  <text x="200" y="170" font-family="'Noto Sans JP', sans-serif" font-size="12" font-weight="bold" fill="white" text-anchor="middle" opacity="0.8">HIKAMER NEWS</text>
+</svg>

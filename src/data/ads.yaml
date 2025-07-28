@@ -1,0 +1,31 @@
+# 広告枠設定ファイル
+# 各広告枠の設定を管理します
+
+ads:
+  - id: 1
+    url: "https://discord.com/invite/CsxA5YEyBj"
+    image: "/hikamaniti.png"
+    active: true
+    type: "ad"
+    
+  - id: 2
+    title: "広告募集中"
+    description: "宣伝枠 #2"
+    url: "https://x.com/hikamersnews"
+    image: ""
+    active: true
+    type: "placeholder"
+    
+  - id: 3
+    title: "広告募集中"
+    description: "宣伝枠 #3"
+    url: "https://x.com/hikamersnews"
+    image: ""
+    active: true
+    type: "placeholder"
+
+# 広告枠の設定
+settings:
+  contact_url: "https://x.com/hikamersnews"
+  contact_text: "広告掲載のお問い合わせ"
+  max_ads: 3
