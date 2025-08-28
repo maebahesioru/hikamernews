@@ -15,10 +15,21 @@ export default function Home() {
   useEffect(() => {
     const loadArticles = async () => {
       setLoading(true);
+      const startTime = performance.now();
+      
       try {
         const { articles: loadedArticles, totalPages: loadedTotalPages } = await getArticlesByPage(currentPage, articlesPerPage);
         setArticles(loadedArticles);
         setTotalPages(loadedTotalPages);
+        
+        // パフォーマンス統計をログ出力
+        const endTime = performance.now();
+        const loadTime = Math.round(endTime - startTime);
+        
+        console.log(`記事読み込み完了: ${loadTime}ms`, {
+          page: currentPage,
+          articlesCount: loadedArticles.length
+        });
       } catch (error) {
         console.error('記事の読み込みに失敗しました:', error);
         setArticles([]);

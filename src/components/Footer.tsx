@@ -1,4 +1,5 @@
 import { ExternalLink, Twitter } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export default function Footer() {
   return (
@@ -19,14 +20,22 @@ export default function Footer() {
             </a>
           </div>
           
-          {/* サイト名 */}
+          {/* サイト名とリンク */}
           <div className="border-t border-gray-500 pt-6">
             <h2 className="text-2xl font-bold text-white mb-2">
               ヒカマー新聞
             </h2>
-            <p className="text-gray-300 text-sm">
+            <p className="text-gray-300 text-sm mb-4">
               ヒカマー界の最新情報をお届けします
             </p>
+            <div className="flex justify-center">
+              <Link
+                to="/Privacy-policy"
+                className="text-gray-300 hover:text-white text-sm underline transition-colors"
+              >
+                プライバシーポリシー
+              </Link>
+            </div>
           </div>
         </div>
       </div>

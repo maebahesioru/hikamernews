@@ -4,6 +4,8 @@ import Fuse from 'fuse.js';
 import { getArticles, type Article } from '@/utils/articles';
 import { loadAds, getActiveAds, type Ad, type AdSettings } from '@/utils/ads';
 import { Link, useNavigate } from 'react-router-dom';
+import LazyImage from './LazyImage';
+import { preloadImage } from '@/utils/imagePreloader';
 
 interface SearchResultProps {
   results: Article[];
@@ -62,8 +64,21 @@ export default function RightSidebar() {
           loadAds()
         ]);
         setArticles(loadedArticles);
-        setAds(getActiveAds(adData.ads));
+        const activeAds = getActiveAds(adData.ads);
+
+        setAds(activeAds);
         setAdSettings(adData.settings);
+        
+        // プリロード処理は一時的に無効化（エラー回避のため）
+        // setTimeout(() => {
+        //   activeAds.forEach(ad => {
+        //     if (ad.image) {
+        //       preloadImage(ad.image).catch(error => {
+        //         console.warn(`広告画像のプリロードに失敗: ${ad.image}`, error);
+        //       });
+        //     }
+        //   });
+        // }, 100);
       } catch (error) {
         console.error('データの読み込みに失敗しました:', error);
         setArticles([]);
@@ -122,7 +137,7 @@ export default function RightSidebar() {
   };
 
   return (
-    <aside className="w-full lg:w-80 space-y-6">
+    <aside className="w-full md:max-w-md xl:w-80 mx-auto xl:mx-0 space-y-6">
       {/* 検索バー */}
       <div className="bg-white rounded-lg shadow-md p-6">
         <h3 className="text-lg font-bold text-gray-800 mb-4 border-b-2 border-[#1DA1F2] pb-2">
@@ -137,7 +152,7 @@ export default function RightSidebar() {
             className={`px-3 py-1 text-xs rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
               searchMode === 'fuzzy'
                 ? 'bg-[#1DA1F2] text-white'
-                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                : 'bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-200 dark:text-gray-900 dark:hover:bg-gray-300'
             }`}
           >
             あいまい検索
@@ -148,7 +163,7 @@ export default function RightSidebar() {
             className={`px-3 py-1 text-xs rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
               searchMode === 'exact'
                 ? 'bg-[#1DA1F2] text-white'
-                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                : 'bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-200 dark:text-gray-900 dark:hover:bg-gray-300'
             }`}
           >
             完全一致
@@ -197,21 +212,24 @@ export default function RightSidebar() {
           宣伝枠
         </h3>
         <div className="space-y-4">
+
           {ads.slice(0, adSettings.max_ads).map((ad) => (
             <a
               key={ad.id}
               href={ad.url}
               target="_blank"
               rel="noopener noreferrer"
-              className={`block border-2 border-dashed border-gray-300 rounded-lg text-center bg-gray-50 hover:bg-gray-100 transition-colors cursor-pointer ${
+              className={`block border-2 border-dashed border-gray-300 rounded-lg text-center bg-gray-50 hover:bg-gray-100 transition-colors cursor-pointer max-w-full ${
                 ad.image ? 'overflow-hidden' : 'p-6'
               }`}
             >
               {ad.image ? (
-                <img 
-                  src={ad.image} 
+                <LazyImage
+                  src={ad.image}
                   alt={ad.title}
-                  className="w-full h-36 object-cover rounded-lg"
+                  className="w-full aspect-video object-cover"
+                  placeholder="/article-thumbnail.svg"
+                  onError={() => console.log(`広告画像読み込みエラー: ${ad.title}`)}
                 />
               ) : (
                 <>
@@ -225,15 +243,25 @@ export default function RightSidebar() {
             </a>
           ))}
         </div>
-        <div className="mt-4 text-center">
-          <a
-            href={adSettings.contact_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs text-[#1DA1F2] hover:text-blue-600 underline"
-          >
-            {adSettings.contact_text}
-          </a>
+        <div className="mt-4 text-center space-y-2">
+          <div>
+            <a
+              href={adSettings.contact_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-[#1DA1F2] hover:text-blue-600 underline"
+            >
+              {adSettings.contact_text}
+            </a>
+          </div>
+          <div>
+            <Link
+              to="/Privacy-policy"
+              className="text-xs text-[#1DA1F2] hover:text-blue-600 underline"
+            >
+              プライバシーポリシー
+            </Link>
+          </div>
         </div>
       </div>
     </aside>

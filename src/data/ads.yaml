@@ -3,18 +3,20 @@
 
 ads:
   - id: 1
+    title: "広告"
+    description: "宣伝枠 #1"
     url: "https://discord.com/invite/CsxA5YEyBj"
     image: "/hikamaniti.png"
     active: true
     type: "ad"
     
   - id: 2
-    title: "広告募集中"
+    title: "広告"
     description: "宣伝枠 #2"
-    url: "https://x.com/hikamersnews"
-    image: ""
+    url: "https://x.com/seimanidaisuki/status/1951298799223091493"
+    image: "/masumani.png"
     active: true
-    type: "placeholder"
+    type: "ad"
     
   - id: 3
     title: "広告募集中"

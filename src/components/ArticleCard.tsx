@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Calendar, Tag } from 'lucide-react';
 import type { Article } from '@/utils/articles';
+import LazyImage from './LazyImage';
+import { PerformanceMonitor } from '@/utils/performanceOptimization';
 
 interface ArticleCardProps {
   article: Article;
@@ -21,10 +23,16 @@ export default function ArticleCard({ article }: ArticleCardProps) {
       <Link to={`/article/${article.slug}`} className="block">
         {/* サムネイル画像 */}
         <div className="aspect-video w-full overflow-hidden">
-          <img 
-            src={article.thumbnail || '/article-thumbnail.svg'} 
+          <LazyImage
+            src={article.thumbnail || '/article-thumbnail.svg'}
             alt={article.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            className="group-hover:scale-105 transition-transform duration-300"
+            onLoad={() => {
+              // 画像読み込み完了時のパフォーマンス測定
+              if (process.env.NODE_ENV === 'development') {
+                console.log(`📸 サムネイル読み込み完了: ${article.title}`);
+              }
+            }}
           />
         </div>
         {/* 記事ヘッダー */}

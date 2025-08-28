@@ -10,7 +10,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }: Pa
   if (totalPages <= 1) return null;
 
   const getPageNumbers = () => {
-    const pages = [];
+    const pages = [] as (number | '...')[];
     const maxVisiblePages = 5;
     
     if (totalPages <= maxVisiblePages) {
@@ -52,10 +52,10 @@ export default function Pagination({ currentPage, totalPages, onPageChange }: Pa
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+        className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors bg-transparent ${
           currentPage === 1
-            ? 'text-gray-400 cursor-not-allowed'
-            : 'text-gray-700 hover:text-[#1DA1F2] hover:bg-blue-50'
+            ? 'text-gray-400 dark:text-gray-500 cursor-not-allowed'
+            : 'text-gray-700 dark:text-gray-300 hover:text-[#1DA1F2] dark:hover:text-[#1DA1F2] hover:bg-blue-50 dark:hover:bg-white/10'
         }`}
         aria-label="前のページ"
       >
@@ -68,7 +68,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }: Pa
         {pageNumbers.map((page, index) => {
           if (page === '...') {
             return (
-              <span key={`ellipsis-${index}`} className="px-3 py-2 text-gray-500">
+              <span key={`ellipsis-${index}`} className="px-3 py-2 text-gray-500 dark:text-gray-400">
                 ...
               </span>
             );
@@ -84,7 +84,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }: Pa
               className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                 isCurrentPage
                   ? 'bg-[#1DA1F2] text-white'
-                  : 'text-gray-700 hover:text-[#1DA1F2] hover:bg-blue-50'
+                  : 'bg-transparent text-gray-700 dark:text-gray-300 hover:text-[#1DA1F2] dark:hover:text-[#1DA1F2] hover:bg-blue-50 dark:hover:bg-white/10'
               }`}
               aria-label={`ページ ${pageNumber}`}
               aria-current={isCurrentPage ? 'page' : undefined}
@@ -99,10 +99,10 @@ export default function Pagination({ currentPage, totalPages, onPageChange }: Pa
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+        className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors bg-transparent ${
           currentPage === totalPages
-            ? 'text-gray-400 cursor-not-allowed'
-            : 'text-gray-700 hover:text-[#1DA1F2] hover:bg-blue-50'
+            ? 'text-gray-400 dark:text-gray-500 cursor-not-allowed'
+            : 'text-gray-700 dark:text-gray-300 hover:text-[#1DA1F2] dark:hover:text-[#1DA1F2] hover:bg-blue-50 dark:hover:bg-white/10'
         }`}
         aria-label="次のページ"
       >

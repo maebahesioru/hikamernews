@@ -14,14 +14,14 @@ export default function Layout({ children }: LayoutProps) {
       <Header />
       
       <main className="container mx-auto px-4 py-8">
-        <div className="flex flex-col lg:flex-row gap-8">
+        <div className="flex flex-col xl:flex-row gap-8">
           {/* 左サイドバー */}
-          <div className="order-2 lg:order-1">
+          <div className="order-2 xl:order-1">
             <LeftSidebar />
           </div>
           
           {/* メインコンテンツ */}
-          <div className="flex-1 order-1 lg:order-2">
+          <div className="flex-1 order-1 xl:order-2">
             {children}
           </div>
           

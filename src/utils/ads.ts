@@ -6,7 +6,7 @@ export interface Ad {
   url: string;
   image: string;
   active: boolean;
-  type: 'placeholder' | 'banner' | 'text';
+  type: 'placeholder' | 'banner' | 'text' | 'ad';
 }
 
 export interface AdSettings {
@@ -129,7 +129,7 @@ function parseYaml(yamlContent: string): AdData {
 export async function loadAds(): Promise<AdData> {
   try {
     // Viteの import.meta.glob を使用してYAMLファイルを読み込む
-    const modules = import.meta.glob('/src/data/ads.yaml', { as: 'raw' });
+    const modules = import.meta.glob('/src/data/ads.yaml', { query: '?raw', import: 'default' });
     const moduleLoader = modules['/src/data/ads.yaml'];
     
     if (!moduleLoader) {

@@ -54,3 +54,85 @@ html {
   font-family: 'Noto Sans JP', sans-serif;
   font-weight: 400;
 }
+
+/* ===== ダークモード上書き（Tailwindユーティリティの代表色を置換） ===== */
+html.dark { color-scheme: dark; }
+
+/* 背景色 */
+.dark .bg-white { background-color: #1f2937 !important; } /* gray-800 */
+.dark .bg-gray-50 { background-color: #111827 !important; } /* gray-900 */
+.dark .bg-gray-100 { background-color: #374151 !important; } /* gray-700 */
+.dark .bg-gray-200 { background-color: #4b5563 !important; } /* gray-600 */
+.dark .bg-blue-50 { background-color: rgba(30, 64, 175, 0.2) !important; } /* blue-900/20 */
+
+/* テキスト色 */
+.dark .text-gray-900 { color: #f3f4f6 !important; } /* gray-100 */
+.dark .text-gray-800 { color: #e5e7eb !important; } /* gray-200 */
+.dark .text-gray-700 { color: #d1d5db !important; } /* gray-300 */
+.dark .text-gray-600 { color: #9ca3af !important; } /* gray-400 */
+.dark .text-gray-500 { color: #9ca3af !important; } /* gray-400 */
+.dark .text-gray-400 { color: #9ca3af !important; } /* gray-400 */
+
+/* 枠線色 */
+.dark .border-gray-300 { border-color: #4b5563 !important; } /* gray-600 */
+.dark .border-gray-200 { border-color: #374151 !important; } /* gray-700 */
+.dark .border-gray-100 { border-color: #4b5563 !important; } /* gray-600 */
+
+/* ホバー背景 */
+.dark .hover\:bg-gray-50:hover { background-color: #1f2937 !important; }
+.dark .hover\:bg-gray-100:hover { background-color: #374151 !important; }
+.dark .hover\:bg-gray-200:hover { background-color: #4b5563 !important; }
+.dark .hover\:bg-gray-300:hover { background-color: #6b7280 !important; }
+
+/* 無効状態背景 */
+.dark .disabled\:bg-gray-100 { background-color: #374151 !important; }
+
+/* フォーム要素 */
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: #111827;
+  color: #e5e7eb;
+  border-color: #374151;
+}
+
+/* Header セレクト（明暗の境界を見やすく） */
+.dark #theme-select {
+  background-color: #1f2937;
+  color: #e5e7eb;
+  border-color: rgba(255,255,255,0.25);
+}
+
+/* Twitter Embed Fix（Twitterタイムラインの中のテキストを明るく） */
+.dark .twitter-timeline,
+.dark .twitter-timeline iframe,
+.dark .twitter-embed-container {
+  filter: invert(1) hue-rotate(180deg) brightness(1.2);
+}
+
+/* 記事本文（prose）のダークモード対応 */
+.dark .prose h1,
+.dark .prose h2,
+.dark .prose h3,
+.dark .prose h4,
+.dark .prose h5,
+.dark .prose h6 {
+  color: #e5e7eb !important;
+}
+
+.dark .prose p {
+  color: #d1d5db !important;
+}
+
+.dark .prose strong {
+  color: #e5e7eb !important;
+}
+
+.dark .prose code {
+  background-color: #374151 !important;
+  color: #e5e7eb !important;
+}
+
+.dark .prose pre {
+  background-color: #374151 !important;
+}

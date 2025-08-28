@@ -1,10 +1,73 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My React App</title>
+
+    <!-- no-flash of wrong theme (apply before CSS/JS) -->
+    <script>
+      (function() {
+        try {
+          var savedTheme = localStorage.getItem('theme');
+          var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = savedTheme === 'dark' || ((savedTheme === 'system' || !savedTheme) && systemDark);
+          if (isDark) { document.documentElement.classList.add('dark'); }
+        } catch (e) { /* noop */ }
+      })();
+    </script>
+    <style>
+      /* 初期描画時の白フラッシュを防止 */
+      html { color-scheme: light; }
+      html.dark { color-scheme: dark; }
+      html, body { background-color: #ffffff; }
+      html.dark, html.dark body { background-color: #111827; }
+    </style>
+    
+    <!-- SEO最適化 -->
+    <title>ヒカマー新聞 - ヒカマー界の最新情報</title>
+    <meta name="description" content="ヒカマー界の最新ニュース、情報、コミュニティの話題をお届けする総合情報サイト" />
+    <meta name="keywords" content="ヒカマー,ニュース,コミュニティ,情報,最新" />
+    <meta name="author" content="ヒカマー新聞編集部" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hikamersnews.vercel.app/" />
+    <meta property="og:title" content="ヒカマー新聞 - ヒカマー界の最新情報" />
+    <meta property="og:description" content="ヒカマー界の最新ニュース、情報、コミュニティの話題をお届けする総合情報サイト" />
+    <meta property="og:image" content="/hikamersnews.png" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://hikamersnews.vercel.app/" />
+    <meta property="twitter:title" content="ヒカマー新聞 - ヒカマー界の最新情報" />
+    <meta property="twitter:description" content="ヒカマー界の最新ニュース、情報、コミュニティの話題をお届けする総合情報サイト" />
+    <meta property="twitter:image" content="/hikamersnews.png" />
+    <meta property="twitter:site" content="@hikamersnews" />
+    
+    <!-- パフォーマンス最適化 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    
+    <!-- 重要なフォントをプリロード -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" as="style" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" media="print" onload="this.media='all'" crossorigin />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" crossorigin /></noscript>
+    
+    <!-- 重要なアセットをプリロード（実際に使用されるもののみ） -->
+    
+    <!-- PWA設定 -->
+    <meta name="theme-color" content="#1DA1F2" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ヒカマー新聞" />
+    
+    <!-- 追加のアイコン -->
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.json" />
     <script type="module">
       if (import.meta.hot?.on) {
         import.meta.hot.on('vite:error', (error) => {

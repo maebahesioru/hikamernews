@@ -1,4 +1,5 @@
 // import matter from 'gray-matter'; // ブラウザ環境では使用不可のためコメントアウト
+import { ArticleCache } from './cookieCache';
 
 // 手動でfront matterを解析する関数
 const parseFrontMatter = (content: string) => {
@@ -75,9 +76,8 @@ const loadArticles = async (): Promise<Article[]> => {
       // ファイル名からslugを生成
       const slug = path.split('/').pop()?.replace('.md', '') || '';
       
-      // IDを生成（slugから数字部分を抽出、なければslugをそのまま使用）
-      const idMatch = slug.match(/\d+/);
-      const id = idMatch ? idMatch[0] : slug;
+      // IDを生成（slugをそのまま使用してユニークにする）
+      const id = slug;
       
       const article: Article = {
         id,
@@ -101,14 +101,47 @@ const loadArticles = async (): Promise<Article[]> => {
   return articles;
 };
 
-// 記事データをキャッシュ
+// 記事データをキャッシュ（メモリキャッシュ）
 let articlesCache: Article[] | null = null;
 
-// 記事データを取得（キャッシュ機能付き）
+// 記事データを取得（Cookie + メモリキャッシュ機能付き）
 const getArticlesData = async (): Promise<Article[]> => {
-  if (articlesCache === null) {
-    articlesCache = await loadArticles();
+  // メモリキャッシュをチェック
+  if (articlesCache !== null) {
+    return articlesCache;
   }
+  
+  // Cookieキャッシュをチェック
+  const cachedArticles = ArticleCache.getArticles();
+  if (cachedArticles) {
+    console.log('記事データをCookieキャッシュから読み込みました');
+    // Cookieキャッシュには軽量版のデータが保存されているため、
+    // 必要に応じて完全なデータを非同期で読み込む
+    articlesCache = cachedArticles as Article[];
+    
+    // バックグラウンドで最新データを取得してキャッシュを更新
+    loadArticles().then(freshArticles => {
+      articlesCache = freshArticles;
+      ArticleCache.setArticles(freshArticles);
+    }).catch(error => {
+      console.error('バックグラウンド記事更新エラー:', error);
+    });
+    
+    return articlesCache;
+  }
+  
+  // キャッシュがない場合は新規読み込み
+  console.log('記事データを新規読み込み中...');
+  articlesCache = await loadArticles();
+  
+  // Cookieキャッシュに保存（失敗時はLocalStorageにフォールバック）
+  const cacheSuccess = ArticleCache.setArticles(articlesCache);
+  if (cacheSuccess) {
+    console.log('記事データをキャッシュに保存しました');
+  } else {
+    console.warn('記事データのキャッシュ保存に失敗しました。次回読み込み時に再試行されます。');
+  }
+  
   return articlesCache;
 };
 
@@ -149,7 +182,22 @@ export const searchArticles = async (query: string): Promise<Article[]> => {
   );
 };
 
-// キャッシュをクリアする関数（開発時やコンテンツ更新時に使用）
-export const clearArticlesCache = (): void => {
-  articlesCache = null;
+
+
+// 記事の完全なコンテンツを取得（Cookieキャッシュには保存されていない）
+export const getArticleContent = async (slug: string): Promise<string> => {
+  // メモリキャッシュから完全なデータを取得
+  if (articlesCache) {
+    const article = articlesCache.find(a => a.slug === slug);
+    if (article && article.content) {
+      return article.content;
+    }
+  }
+  
+  // 完全なデータを読み込み
+  const freshArticles = await loadArticles();
+  articlesCache = freshArticles;
+  
+  const article = freshArticles.find(a => a.slug === slug);
+  return article?.content || '';
 };

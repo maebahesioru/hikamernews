@@ -2,12 +2,18 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "installCommand": "npm install",
+
   "functions": {
-    "api/**/*.ts": {
-      "includeFiles": "api/lib/**"
+    "api/rss.xml.ts": {
+      "includeFiles": "src/data/articles/**"
     }
   },
+
   "rewrites": [
+    {
+      "source": "/rss.xml",
+      "destination": "/api/rss.xml"
+    },
     {
       "source": "/((?!api).*)",
       "destination": "/index.html"

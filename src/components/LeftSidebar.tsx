@@ -1,4 +1,4 @@
-import { ExternalLink, Twitter } from 'lucide-react';
+import { ExternalLink, Twitter, Rss } from 'lucide-react';
 import { useEffect } from 'react';
 
 export default function LeftSidebar() {
@@ -19,7 +19,7 @@ export default function LeftSidebar() {
     };
   }, []);
   return (
-    <aside className="w-full lg:w-96 bg-white rounded-lg shadow-md p-6 h-fit">
+    <aside className="w-full xl:w-96 bg-white rounded-lg shadow-md p-6 h-fit">
       {/* ソーシャル枠 */}
       <div className="mb-8">
         <h3 className="text-lg font-bold text-gray-800 mb-4 border-b-2 border-[#1DA1F2] pb-2">
@@ -45,6 +45,13 @@ export default function LeftSidebar() {
             <ExternalLink size={20} />
             <span className="font-medium">ヒカマーWiki</span>
             <ExternalLink size={16} className="ml-auto" />
+          </a>
+          <a
+            href="/rss.xml"
+            className="flex items-center gap-3 p-3 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors duration-200"
+          >
+            <Rss size={20} />
+            <span className="font-medium">RSS フィード</span>
           </a>
         </div>
       </div>
